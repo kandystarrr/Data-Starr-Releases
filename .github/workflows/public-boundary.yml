@@ -1,0 +1,27 @@
+name: Protect public release boundary
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject source files in public repository
+        shell: bash
+        run: |
+          allowed='^(README\.md|SECURITY\.md|\.gitignore|\.github/workflows/public-boundary\.yml)$'
+          bad=$(git ls-files | grep -Ev "$allowed" || true)
+          if [ -n "$bad" ]; then
+            echo "Unexpected files in public release-only repository:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "Public release boundary OK."

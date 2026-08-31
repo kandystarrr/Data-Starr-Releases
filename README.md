@@ -2,7 +2,7 @@
 
 Public distribution repository for **Data Starr**.
 
-This repository intentionally contains **no private gameplay source code**. Finished public release ZIPs are distributed through GitHub Releases.
+This repository intentionally contains **no private gameplay source code**. Finished Resource Packs are distributed as GitHub Release assets.
 
 ## Stable latest Resource Pack URL
 
@@ -10,4 +10,8 @@ This repository intentionally contains **no private gameplay source code**. Fini
 https://github.com/kandystarrr/Data-Starr-Releases/releases/latest/download/Data-Starr-Resource-Pack.zip
 ```
 
-Only files that Minecraft clients or servers must publicly download belong here.
+## Repository boundary
+
+The private source repository is not mirrored here. Datapack source, internal documentation, raw source assets, and build tooling must not be committed to this repository.
+
+Anything distributed inside a Resource Pack is necessarily downloadable and inspectable by players.

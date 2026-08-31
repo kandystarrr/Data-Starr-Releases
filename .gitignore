@@ -1,0 +1,7 @@
+# This repository is intentionally release-only.
+# Release ZIPs belong in GitHub Releases, not in the Git tree.
+*.zip
+*.mcpack
+*.mcaddon
+.DS_Store
+Thumbs.db
